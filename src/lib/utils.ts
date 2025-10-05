@@ -46,7 +46,11 @@ export function getMiniAppEmbedMetadata(ogImageUrl?: string) {
 
 export async function getFarcasterDomainManifest(): Promise<Manifest> {
   return {
-    accountAssociation: APP_ACCOUNT_ASSOCIATION!,
+    "accountAssociation": {
+      "header": "eyJmaWQiOjU2MDM0OSwidHlwZSI6ImN1c3RvZHkiLCJrZXkiOiIweDBCN0Y3ZGEwMkZlZUM4NkFGNDQ4NkFjNTM1RjQ4NTMyYjFFQzNiMzcifQ",
+      "payload": "eyJkb21haW4iOiJ0cmliZS13YWl0bGlzdC13YXJwY2FzdC0zemx0LnZlcmNlbC5hcHAifQ",
+      "signature": "MHg0N2VhOWNjMzNmMTIzNTMwNmE1NTc5NzZmZmE2OWRmNGE2MDM1YjU5MGEwMDdiYmI2MmM4NDQ3MTkwM2UwMTM4NTg0YWJhOWZiOTJhYWIzZjQ1YTg0ODZhYmIwMjMxMTkxOGY3Yzc0MWE5ODE5N2UxYzI0NDRiYjE0NzAyMTRiYTFj"
+    },
     miniapp: {
       version: '1',
       name: APP_NAME ?? 'Neynar Starter Kit',

@@ -28,6 +28,10 @@ function TerminalText({ text, delay = 1800, speed = 50 }: { text: string; delay?
           clearInterval(typeInterval);
         }
       }, speed);
+    
+      return () => {
+        clearTimeout(timer);
+      };
     }, delay);
 
     return () => {

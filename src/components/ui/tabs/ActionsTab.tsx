@@ -64,7 +64,7 @@ export function ActionsTab() {
           Platform Features
         </h1>
         <p className="text-sm text-gray-600 dark:text-gray-400">
-          What you'll get with Tribe when we launch
+          What you&apos;ll get with Tribe when we launch
         </p>
       </div>
 

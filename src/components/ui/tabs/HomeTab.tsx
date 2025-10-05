@@ -24,7 +24,7 @@ export function HomeTab() {
   const [success, setSuccess] = useState(false);
   const { context } = useMiniApp();
 
-  const handleWaitlistSubmit = async (data: WaitlistFormData, authToken?: string) => {
+  const handleWaitlistSubmit = async (data: WaitlistFormData, _authToken?: string) => {
     setIsLoading(true);
     setError(null);
     

@@ -1,151 +1,1681 @@
-/**
- * DESIGN SYSTEM - DO NOT EDIT UNLESS NECESSARY
- * 
- * This file contains the centralized design system for the mini app.
- * These component classes establish the visual consistency across all components.
- * 
- * ⚠️  AI SHOULD NOT NORMALLY EDIT THIS FILE ⚠️
- * 
- * Instead of modifying these classes, AI should:
- * 1. Use existing component classes (e.g., .btn, .card, .input)
- * 2. Use Tailwind utilities for one-off styling
- * 3. Create new React components rather than new CSS classes
- * 4. Only edit this file for specific bug fixes or accessibility improvements
- * 
- * When AI needs to style something:
- * ✅ Good: <button className="btn btn-primary">Click me</button>
- * ✅ Good: <div className="bg-primary text-white px-4 py-2 rounded">Custom</div>
- * ❌ Bad: Adding new CSS classes here for component-specific styling
- * 
- * This design system is intentionally minimal to prevent bloat and maintain consistency.
- */
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --background-secondary: #111111;
+  --foreground: #ffffff;
+  --primary: #4F83FF;
+  --primary-hover: #3D6FE8;
+  --primary-light: rgba(79, 131, 255, 0.1);
+  --secondary: #2a2a2a;
+  --card: #1a1a1a;
+  --card-hover: #222222;
+  --border: #333333;
+  --border-light: #404040;
+  --muted: #888888;
+  --muted-light: #aaaaaa;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --gradient-primary: linear-gradient(135deg, #4F83FF 0%, #3D6FE8 100%);
+  --gradient-card: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  --gradient-bg: radial-gradient(ellipse at top, rgba(79, 131, 255, 0.05) 0%, transparent 50%);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-primary: 0 4px 20px rgba(79, 131, 255, 0.3);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--background);
+  background-image: var(--gradient-bg);
+  color: var(--foreground);
+  scroll-behavior: smooth;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  font-size: 16px;
+  background-image: var(--gradient-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+code {
+  background-color: var(--card);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-family: var(--font-source-code-pro), monospace;
+  font-size: 0.875rem;
+  padding: 0.25rem 0.5rem calc(0.25rem + 2px);
+  color: var(--foreground);
 }
 
 * {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
-*::-webkit-scrollbar {
-  display: none;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-@layer base {
-  :root {
-    --radius: 0.5rem;
+button {
+  font-family: inherit;
+}
+
+/* Button Styles */
+.btn-primary {
+  background: linear-gradient(135deg, #4F83FF 0%, #3D6FE8 50%, #2563EB 100%);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 20px 40px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 8px 24px rgba(79, 131, 255, 0.3),
+    0 0 0 1px rgba(79, 131, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  text-transform: none;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 12px 32px rgba(79, 131, 255, 0.4),
+    0 0 0 1px rgba(79, 131, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, #5A8CFF 0%, #4775F0 50%, #2E6BF0 100%);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  transition: transform 0.1s ease;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 28px;
+  font-weight: 500;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--secondary);
+  border-color: #4F83FF;
+}
+
+/* Card Styles */
+.card {
+  background: var(--gradient-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  opacity: 0.5;
+}
+
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(79, 131, 255, 0.3);
+  background: linear-gradient(135deg, #222222 0%, #333333 100%);
+}
+
+/* Form Styles */
+.form-input {
+  background: linear-gradient(135deg, 
+    rgba(26, 26, 26, 0.9) 0%, 
+    rgba(42, 42, 42, 0.9) 100%);
+  border: 2px solid rgba(79, 131, 255, 0.15);
+  border-radius: 16px;
+  padding: 18px 24px;
+  color: var(--foreground);
+  font-size: 16px;
+  font-weight: 500;
+  width: 100%;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgba(79, 131, 255, 0.5);
+  box-shadow: 
+    0 0 0 4px rgba(79, 131, 255, 0.15),
+    0 12px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, 
+    rgba(42, 42, 42, 0.95) 0%, 
+    rgba(51, 51, 51, 0.95) 100%);
+  transform: translateY(-2px);
+}
+
+.form-input:hover:not(:focus) {
+  border-color: rgba(79, 131, 255, 0.25);
+  background: linear-gradient(135deg, 
+    rgba(42, 42, 42, 0.9) 0%, 
+    rgba(51, 51, 51, 0.9) 100%);
+  box-shadow: 
+    0 10px 28px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.form-input:focus::placeholder {
+  color: var(--muted-light);
+}
+
+/* Text Styles */
+.text-primary {
+  color: #4F83FF;
+}
+
+.text-muted {
+  color: #cccccc;
+}
+
+.text-success {
+  color: var(--success);
+}
+
+.text-error {
+  color: var(--error);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #4F83FF 0%, #3D6FE8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+/* Animations */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
-@layer components {
-  /* Global container styles for consistent layout */
-  .container {
-    @apply mx-auto max-w-md px-4;
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
   }
-  
-  .container-wide {
-    @apply mx-auto max-w-lg px-4;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  
-  .container-narrow {
-    @apply mx-auto max-w-sm px-4;
-  }
+}
 
-  /* Global card styles */
-  .card {
-    @apply bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
   }
-  
-  .card-primary {
-    @apply bg-primary/10 border-primary/20;
+  to {
+    opacity: 1;
   }
+}
 
-  /* Global button styles */
-  .btn {
-    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
   }
-  
-  .btn-primary {
-    @apply bg-primary text-white hover:bg-primary-dark focus:ring-primary;
+  50% {
+    opacity: 0.7;
   }
-  
-  .btn-secondary {
-    @apply bg-secondary text-gray-900 hover:bg-gray-200 focus:ring-gray-500 dark:bg-secondary-dark dark:text-gray-100 dark:hover:bg-gray-600;
-  }
-  
-  .btn-outline {
-    @apply border border-gray-300 bg-transparent hover:bg-gray-50 focus:ring-gray-500 dark:border-gray-600 dark:hover:bg-gray-800;
-  }
+}
 
-  /* Global input styles */
-  .input {
-    @apply block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400;
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
   }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
 
-  /* Global loading spinner */
-  .spinner {
-    @apply animate-spin rounded-full border-2 border-gray-300 border-t-primary;
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
   }
-  
-  .spinner-primary {
-    @apply animate-spin rounded-full border-2 border-white border-t-transparent;
+  50% {
+    transform: translateY(-10px);
   }
+}
 
-  /* Global focus styles */
-  .focus-ring {
-    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+@keyframes flipCard {
+  0% {
+    transform: rotateY(0deg);
   }
+  100% {
+    transform: rotateY(180deg);
+  }
+}
 
-  /* Financial app specific styles */
-  .profit-text {
-    @apply text-success font-semibold;
+@keyframes flipCardReverse {
+  0% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+/* Animation Classes */
+.animate-slideInUp {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Enhanced Form Styles */
+.form-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.form-group.focused .form-label {
+  color: var(--primary);
+  text-shadow: 0 0 8px rgba(79, 131, 255, 0.3);
+}
+
+/* Loading States */
+.loading-shimmer {
+  background: linear-gradient(90deg, var(--card) 25%, var(--card-hover) 50%, var(--card) 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Success/Error States */
+.success-state {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.error-state {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Utility Classes */
+.w-20 {
+  width: 5rem;
+}
+
+.h-20 {
+  height: 5rem;
+}
+
+.w-5 {
+  width: 1.25rem;
+}
+
+.h-5 {
+  height: 1.25rem;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-3 {
+  margin-top: 0.75rem;
+}
+
+.mt-6 {
+  margin-top: 1.5rem;
+}
+
+.mr-2 {
+  margin-right: 0.5rem;
+}
+
+.mr-3 {
+  margin-right: 0.75rem;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.space-x-3 > * + * {
+  margin-left: 0.75rem;
+}
+
+.space-y-6 > * + * {
+  margin-top: 1.5rem;
+}
+
+.space-y-8 > * + * {
+  margin-top: 2rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.leading-relaxed {
+  line-height: 1.625;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}
+
+.bg-gradient-to-r {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+}
+
+.from-green-400 {
+  --tw-gradient-from: #4ade80;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(74, 222, 128, 0));
+}
+
+.to-green-600 {
+  --tw-gradient-to: #16a34a;
+}
+
+.from-blue-900\/20 {
+  --tw-gradient-from: rgba(30, 58, 138, 0.2);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(30, 58, 138, 0));
+}
+
+.to-purple-900\/20 {
+  --tw-gradient-to: rgba(88, 28, 135, 0.2);
+}
+
+.from-green-900\/20 {
+  --tw-gradient-from: rgba(20, 83, 45, 0.2);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(20, 83, 45, 0));
+}
+
+.to-blue-900\/20 {
+  --tw-gradient-to: rgba(30, 58, 138, 0.2);
+}
+
+.border-blue-500\/30 {
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.border-green-500\/30 {
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.text-muted-light {
+  color: var(--muted-light);
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.gap-3 {
+  gap: 0.75rem;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.duration-300 {
+  transition-duration: 300ms;
+}
+
+.hover\:border-primary\/30:hover {
+  border-color: rgba(79, 131, 255, 0.3);
+}
+
+.hover\:bg-card-hover:hover {
+  background-color: var(--card-hover);
+}
+
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Additional utility classes */
+.w-full {
+  width: 100%;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-white {
+  color: white;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+
+.block {
+  display: block;
+}
+
+.disabled\:opacity-50:disabled {
+  opacity: 0.5;
+}
+
+.disabled\:cursor-not-allowed:disabled {
+  cursor: not-allowed;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.-ml-1 {
+  margin-left: -0.25rem;
+}
+
+/* Form group focus enhancement */
+.form-group.focused .form-input {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-light), var(--shadow-md);
+  background: var(--card-hover);
+}
+
+/* Checkbox enhancement for primary hover */
+.hover\:border-primary\/30:hover {
+  border-color: rgba(79, 131, 255, 0.3);
+}
+
+/* ========================================
+   MODERN FORM STYLING - PREMIUM ENHANCEMENT
+   ======================================== */
+
+/* Glassmorphism Form Container */
+.form-container {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+  border: none;
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.15),
+    0 10px 10px -5px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(79, 131, 255, 0.4), transparent);
+}
+
+/* Enhanced Form Groups */
+.form-group {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+/* Premium Form Labels */
+.form-label {
+  display: block;
+  margin-bottom: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.025em;
+  position: relative;
+  padding-left: 0.5rem;
+}
+
+.form-label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 2px;
+  opacity: 0.8;
+}
+
+/* Enhanced Form Inputs - Override existing */
+.form-input {
+  width: 100% !important;
+  padding: 1.25rem 1.5rem !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: none !important;
+  border-radius: 16px !important;
+  color: var(--text-primary) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  outline: none !important;
+  backdrop-filter: blur(10px) !important;
+  position: relative !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Force dark theme for all select elements */
+select.form-input {
+  background: linear-gradient(135deg, 
+    rgba(26, 26, 26, 0.9) 0%, 
+    rgba(42, 42, 42, 0.9) 100%) !important;
+  color: #ffffff !important;
+  color-scheme: dark !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(79,131,255,0.7)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 1.5rem center !important;
+  background-size: 1.2rem !important;
+  padding-right: 4rem !important;
+  border: 2px solid rgba(79, 131, 255, 0.15) !important;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Aggressive option styling */
+select.form-input option {
+  background-color: #1a1a1a !important;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%) !important;
+  color: #ffffff !important;
+  padding: 1rem 1.5rem !important;
+  border: none !important;
+  outline: none !important;
+  font-weight: 500 !important;
+}
+
+select.form-input option:hover {
+  background-color: #2a2a2a !important;
+  background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%) !important;
+  color: #4F83FF !important;
+}
+
+select.form-input option:checked,
+select.form-input option:focus,
+select.form-input option[selected] {
+  background-color: rgba(79, 131, 255, 0.2) !important;
+  background: linear-gradient(135deg, rgba(79, 131, 255, 0.15) 0%, rgba(79, 131, 255, 0.25) 100%) !important;
+  color: #4F83FF !important;
+  font-weight: 600 !important;
+}
+
+/* Browser-specific overrides */
+@supports (-webkit-appearance: none) {
+  select.form-input {
+    background-color: rgba(255, 255, 255, 0.04) !important;
   }
   
-  .loss-text {
-    @apply text-danger font-semibold;
+  select.form-input option {
+    background-color: #1a1a1a !important;
+    color: #ffffff !important;
+  }
+}
+
+/* Firefox specific */
+@-moz-document url-prefix() {
+  select.form-input {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    color: #ffffff !important;
   }
   
-  .metric-card {
-    @apply bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 
-           border border-gray-200 dark:border-gray-700 rounded-xl p-4 shadow-sm
-           hover:shadow-md transition-shadow duration-200;
+  select.form-input option {
+    background-color: #1a1a1a !important;
+    color: #ffffff !important;
+  }
+}
+
+.form-input:focus {
+  box-shadow: 
+    0 0 0 3px rgba(79, 131, 255, 0.2),
+    0 8px 25px -8px rgba(79, 131, 255, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  transform: translateY(-2px) !important;
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+  font-weight: 400 !important;
+}
+
+/* Custom Checkbox Containers */
+.checkbox-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  background: linear-gradient(135deg, 
+    rgba(26, 26, 26, 0.8) 0%, 
+    rgba(42, 42, 42, 0.8) 100%);
+  border: 1px solid rgba(79, 131, 255, 0.15);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(15px);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.checkbox-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(79, 131, 255, 0.15), transparent);
+  transition: left 0.6s ease;
+}
+
+.checkbox-container:hover {
+  background: linear-gradient(135deg, 
+    rgba(42, 42, 42, 0.9) 0%, 
+    rgba(51, 51, 51, 0.9) 100%);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 20px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-color: rgba(79, 131, 255, 0.25);
+}
+
+.checkbox-container:hover::before {
+  left: 100%;
+}
+
+/* Custom Checkbox Styling */
+.form-checkbox {
+  width: 1.8rem !important;
+  height: 1.8rem !important;
+  border: 2px solid rgba(79, 131, 255, 0.2) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, 
+    rgba(26, 26, 26, 0.9) 0%, 
+    rgba(42, 42, 42, 0.9) 100%) !important;
+  cursor: pointer !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative !important;
+  margin-right: 1rem !important;
+  backdrop-filter: blur(10px) !important;
+  flex-shrink: 0 !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.form-checkbox:checked {
+  background: linear-gradient(135deg, #4F83FF 0%, #3D6FE8 100%) !important;
+  border-color: #4F83FF !important;
+  transform: scale(1.1) !important;
+  box-shadow: 
+    0 0 0 4px rgba(79, 131, 255, 0.2),
+    0 6px 16px rgba(79, 131, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.form-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* Premium Button Styling */
+.btn-primary {
+  background: linear-gradient(135deg, #4F83FF, #7C3AED, #EC4899) !important;
+  color: white !important;
+  border: none !important;
+  padding: 1.25rem 2.5rem !important;
+  border-radius: 16px !important;
+  font-weight: 700 !important;
+  font-size: 1.1rem !important;
+  cursor: pointer !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 
+    0 8px 25px -8px rgba(79, 131, 255, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  backdrop-filter: blur(10px) !important;
+  letter-spacing: 0.025em !important;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 
+    0 12px 35px -8px rgba(79, 131, 255, 0.5),
+    0 8px 25px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  background: linear-gradient(135deg, #5A8DFF, #8B4BF7, #F056A3) !important;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:active {
+  transform: translateY(-1px) scale(1.01) !important;
+  box-shadow: 
+    0 4px 15px rgba(79, 131, 255, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-primary:disabled:hover {
+  transform: none !important;
+  background: linear-gradient(135deg, #4F83FF, #7C3AED, #EC4899) !important;
+}
+
+/* ========================================
+   ADVANCED MICRO-INTERACTIONS & ANIMATIONS
+   ======================================== */
+
+/* Form input focus animations */
+.form-input:focus {
+  animation: inputFocusGlow 0.4s ease-out;
+}
+
+@keyframes inputFocusGlow {
+  0% {
+    box-shadow: 0 0 0 0px rgba(79, 131, 255, 0);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(79, 131, 255, 0.1);
+    transform: translateY(-1px);
+  }
+  100% {
+    box-shadow: 
+      0 0 0 4px rgba(79, 131, 255, 0.15),
+      0 8px 25px -8px rgba(79, 131, 255, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+}
+
+/* Enhanced select dropdown styling */
+.form-input[type="select"], select.form-input {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 1.5rem center !important;
+  background-size: 1rem !important;
+  padding-right: 3.5rem !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  color: var(--text-primary) !important;
+}
+
+/* Style select dropdown options */
+select.form-input option {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  padding: 0.75rem !important;
+  border: none !important;
+}
+
+select.form-input option:hover,
+select.form-input option:focus,
+select.form-input option:checked {
+  background: #2a2a2a !important;
+  color: #4F83FF !important;
+}
+
+/* Additional browser-specific dropdown styling */
+select.form-input {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  color-scheme: dark;
+}
+
+/* Firefox specific */
+@-moz-document url-prefix() {
+  select.form-input {
+    background-image: none !important;
+    text-indent: 0.01px;
+    text-overflow: '';
   }
   
-  .feature-highlight {
-    @apply bg-gradient-to-r from-primary/5 to-primary-light/5 
-           border border-primary/20 rounded-lg;
+  select.form-input option {
+    background-color: #1a1a1a !important;
+    color: #ffffff !important;
   }
-  
-  .cta-gradient {
-    @apply bg-gradient-to-r from-primary to-primary-dark 
-           hover:from-primary-dark hover:to-primary 
-           text-white font-semibold transition-all duration-200;
+}
+
+/* Webkit browsers */
+select.form-input::-webkit-scrollbar {
+  width: 8px;
+}
+
+select.form-input::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+
+select.form-input::-webkit-scrollbar-thumb {
+  background: #4F83FF;
+  border-radius: 4px;
+}
+
+select.form-input::-webkit-scrollbar-thumb:hover {
+  background: #6B93FF;
+}
+
+/* Loading states with enhanced animations */
+.btn-primary[disabled] .animate-spin {
+  animation: spinSlow 1.5s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Form validation animations */
+.form-input:invalid:not(:focus):not(:placeholder-shown) {
+  background: rgba(239, 68, 68, 0.05) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Success validation */
+.form-input:valid:not(:placeholder-shown) {
+  background: rgba(16, 185, 129, 0.05) !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15) !important;
+}
+
+/* Enhanced checkbox hover states */
+.checkbox-container:hover .form-checkbox {
+  background: rgba(79, 131, 255, 0.1);
+  box-shadow: 0 0 0 2px rgba(79, 131, 255, 0.15);
+}
+
+/* Form label enhancement */
+.form-label {
+  transition: all 0.3s ease;
+}
+
+.form-group.focused .form-label {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.form-group.focused .form-label::before {
+  height: 20px;
+  opacity: 1;
+  box-shadow: 0 0 8px rgba(79, 131, 255, 0.3);
+}
+
+/* Staggered animation for checkbox grid */
+.checkbox-container {
+  animation: slideInUp 0.4s ease-out backwards;
+}
+
+.checkbox-container:nth-child(1) { animation-delay: 0.1s; }
+.checkbox-container:nth-child(2) { animation-delay: 0.15s; }
+.checkbox-container:nth-child(3) { animation-delay: 0.2s; }
+.checkbox-container:nth-child(4) { animation-delay: 0.25s; }
+.checkbox-container:nth-child(5) { animation-delay: 0.3s; }
+.checkbox-container:nth-child(6) { animation-delay: 0.35s; }
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
-  
-  .glass-effect {
-    @apply bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border border-white/20;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form container entrance animation */
+.form-container {
+  animation: formContainerEntrance 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@keyframes formContainerEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    backdrop-filter: blur(20px);
+  }
+}
+
+/* Enhanced button press effect */
+.btn-primary:active::before {
+  animation: buttonPressEffect 0.2s ease-out;
+}
+
+@keyframes buttonPressEffect {
+  0% { transform: scale(1); opacity: 0; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+/* CRITICAL: Override all browser select styling */
+select,
+select.form-input,
+.form-input[multiple],
+.form-input:not([type]),
+.form-input[type="select"],
+.form-input[type="select-one"] {
+  background-color: rgba(26, 26, 26, 0.8) !important;
+  color: #ffffff !important;
+  border: none !important;
+  outline: none !important;
+  color-scheme: dark !important;
+  accent-color: #4F83FF !important;
+}
+
+/* Set dark color scheme for the entire form */
+.form-container,
+.form-container * {
+  color-scheme: dark !important;
+}
+
+select option,
+select.form-input option {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  padding: 8px 12px !important;
+  border: none !important;
+  outline: none !important;
+}
+
+/* Force dark theme on dropdown */
+select option:hover,
+select option:focus,
+select option:active,
+select option:checked,
+select option[selected] {
+  background-color: #2a2a2a !important;
+  background: #2a2a2a !important;
+  color: #4F83FF !important;
+}
+
+/* Ultimate override for stubborn browsers */
+* select {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  color-scheme: dark !important;
+}
+
+* select option {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+/* ========================================
+   GLITCH REVEAL ANIMATION
+   ======================================== */
+
+/* Main glitch container */
+.glitch-reveal {
+  position: relative;
+  overflow: hidden;
+  animation: glitchReveal 2s ease-out forwards;
+}
+
+.glitch-reveal::before,
+.glitch-reveal::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  color: inherit;
+  clip: rect(0, 900px, 0, 0);
+  animation: glitch 2s infinite linear alternate-reverse;
+}
+
+.glitch-reveal::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff00ff;
+  animation-delay: 0.1s;
+}
+
+.glitch-reveal::after {
+  left: -2px;
+  text-shadow: 2px 0 #00ffff;
+  animation-delay: 0.2s;
+}
+
+/* Main reveal animation */
+@keyframes glitchReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+    filter: blur(20px);
+  }
+  20% {
+    opacity: 0.3;
+    transform: translateY(15px) scale(0.9);
+    filter: blur(10px);
+  }
+  40% {
+    opacity: 0.7;
+    transform: translateY(5px) scale(0.95);
+    filter: blur(5px);
+  }
+  60% {
+    opacity: 0.9;
+    transform: translateY(0) scale(1);
+    filter: blur(2px);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* Glitch effect for pseudo elements */
+@keyframes glitch {
+  0% {
+    clip: rect(42px, 9999px, 44px, 0);
+    transform: skew(0.5deg);
+  }
+  5% {
+    clip: rect(12px, 9999px, 59px, 0);
+    transform: skew(0.1deg);
+  }
+  10% {
+    clip: rect(85px, 9999px, 10px, 0);
+    transform: skew(0.8deg);
+  }
+  15% {
+    clip: rect(20px, 9999px, 75px, 0);
+    transform: skew(0.3deg);
+  }
+  20% {
+    clip: rect(65px, 9999px, 40px, 0);
+    transform: skew(0.6deg);
+  }
+  25% {
+    clip: rect(30px, 9999px, 95px, 0);
+    transform: skew(0.2deg);
+  }
+  30% {
+    clip: rect(90px, 9999px, 15px, 0);
+    transform: skew(0.9deg);
+  }
+  35% {
+    clip: rect(5px, 9999px, 80px, 0);
+    transform: skew(0.4deg);
+  }
+  40% {
+    clip: rect(70px, 9999px, 25px, 0);
+    transform: skew(0.7deg);
+  }
+  45% {
+    clip: rect(35px, 9999px, 60px, 0);
+    transform: skew(0.1deg);
+  }
+  50% {
+    clip: rect(55px, 9999px, 45px, 0);
+    transform: skew(0.5deg);
+  }
+  55% {
+    clip: rect(15px, 9999px, 85px, 0);
+    transform: skew(0.8deg);
+  }
+  60% {
+    clip: rect(75px, 9999px, 20px, 0);
+    transform: skew(0.3deg);
+  }
+  65% {
+    clip: rect(40px, 9999px, 70px, 0);
+    transform: skew(0.6deg);
+  }
+  70% {
+    clip: rect(25px, 9999px, 55px, 0);
+    transform: skew(0.2deg);
+  }
+  75% {
+    clip: rect(80px, 9999px, 35px, 0);
+    transform: skew(0.9deg);
+  }
+  80% {
+    clip: rect(10px, 9999px, 90px, 0);
+    transform: skew(0.4deg);
+  }
+  85% {
+    clip: rect(60px, 9999px, 30px, 0);
+    transform: skew(0.7deg);
+  }
+  90% {
+    clip: rect(45px, 9999px, 65px, 0);
+    transform: skew(0.1deg);
+  }
+  95% {
+    clip: rect(85px, 9999px, 15px, 0);
+    transform: skew(0.5deg);
+  }
+  100% {
+    clip: rect(20px, 9999px, 80px, 0);
+    transform: skew(0.8deg);
+  }
+}
+
+/* Subtitle glitch variation */
+.glitch-reveal-subtitle {
+  position: relative;
+  overflow: hidden;
+  animation: glitchRevealSubtitle 2.5s ease-out 0.5s forwards;
+  opacity: 0;
+}
+
+.glitch-reveal-subtitle::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  color: inherit;
+  text-shadow: -1px 0 #ff00ff;
+  clip: rect(0, 900px, 0, 0);
+  animation: glitchSubtle 3s infinite linear alternate-reverse;
+  animation-delay: 0.8s;
+}
+
+@keyframes glitchRevealSubtitle {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px) rotateX(90deg);
+    filter: blur(10px);
+  }
+  30% {
+    opacity: 0.5;
+    transform: translateX(-20px) rotateX(45deg);
+    filter: blur(5px);
+  }
+  60% {
+    opacity: 0.8;
+    transform: translateX(-5px) rotateX(15deg);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateX(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes glitchSubtle {
+  0% {
+    clip: rect(15px, 9999px, 25px, 0);
+  }
+  25% {
+    clip: rect(35px, 9999px, 45px, 0);
+  }
+  50% {
+    clip: rect(55px, 9999px, 65px, 0);
+  }
+  75% {
+    clip: rect(25px, 9999px, 35px, 0);
+  }
+  100% {
+    clip: rect(45px, 9999px, 55px, 0);
+  }
+}
+
+/* Glitch text utility class */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff00ff;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitchAnim 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: 2px 0 #00ffff;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitchAnim2 1s infinite linear alternate-reverse;
+}
+
+@keyframes glitchAnim {
+  0% { clip: rect(31px, 9999px, 94px, 0); }
+  4.166666667% { clip: rect(91px, 9999px, 43px, 0); }
+  8.333333333% { clip: rect(65px, 9999px, 19px, 0); }
+  12.5% { clip: rect(70px, 9999px, 76px, 0); }
+  16.66666667% { clip: rect(25px, 9999px, 85px, 0); }
+  20.83333333% { clip: rect(54px, 9999px, 46px, 0); }
+  25% { clip: rect(38px, 9999px, 68px, 0); }
+  29.16666667% { clip: rect(23px, 9999px, 90px, 0); }
+  33.33333333% { clip: rect(74px, 9999px, 12px, 0); }
+  37.5% { clip: rect(49px, 9999px, 63px, 0); }
+  41.66666667% { clip: rect(17px, 9999px, 82px, 0); }
+  45.83333333% { clip: rect(86px, 9999px, 35px, 0); }
+  50% { clip: rect(2px, 9999px, 97px, 0); }
+}
+
+@keyframes glitchAnim2 {
+  6.25% { clip: rect(6px, 9999px, 99px, 0); }
+  10.41666667% { clip: rect(40px, 9999px, 71px, 0); }
+  14.58333333% { clip: rect(81px, 9999px, 28px, 0); }
+  18.75% { clip: rect(52px, 9999px, 58px, 0); }
+  22.91666667% { clip: rect(13px, 9999px, 93px, 0); }
+  27.08333333% { clip: rect(67px, 9999px, 42px, 0); }
+  31.25% { clip: rect(34px, 9999px, 77px, 0); }
+  35.41666667% { clip: rect(89px, 9999px, 21px, 0); }
+  39.58333333% { clip: rect(56px, 9999px, 64px, 0); }
+}
+
+/* ========================================
+   TERMINAL/CONSOLE ANIMATION
+   ======================================== */
+
+/* Terminal text reveal animation */
+.terminal-text {
+  font-family: 'Courier New', monospace;
+  position: relative;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow: visible;
+}
+
+.terminal-text::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  background: #00ff00;
+  animation: terminalCursor 1s infinite step-end;
+  margin-left: 2px;
+  box-shadow: 0 0 5px #00ff00;
+}
+
+/* Character reveal for terminal */
+.terminal-text .terminal-char {
+  opacity: 0;
+  animation: charTerminalReveal 0.05s ease-in forwards;
+}
+
+@keyframes charTerminalReveal {
+  0% {
+    opacity: 0;
+    color: #00ff00;
+  }
+  100% {
+    opacity: 1;
+    color: inherit;
+  }
+}
+
+/* Terminal cursor */
+.terminal-cursor {
+  color: #00ff00;
+  font-weight: bold;
+  animation: terminalCursorBlink 1s infinite;
+  text-shadow: 0 0 5px #00ff00;
+}
+
+@keyframes terminalCursorBlink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Blinking terminal cursor */
+@keyframes terminalCursor {
+  0%, 50% {
+    border-color: #00ff00;
+    box-shadow: 0 0 5px #00ff00;
+  }
+  51%, 100% {
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* Terminal with character reveal effect */
+.terminal-reveal {
+  font-family: 'Courier New', monospace;
+  position: relative;
+  overflow: visible;
+}
+
+.terminal-reveal .char {
+  display: inline;
+  opacity: 0;
+  animation: charTerminalReveal 0.03s ease-in forwards;
+}
+
+@keyframes charTerminalReveal {
+  0% {
+    opacity: 0;
+    text-shadow: 0 0 5px #00ff00;
+  }
+  100% {
+    opacity: 1;
+    text-shadow: none;
+  }
+}
+
+/* Terminal prompt style */
+.terminal-prompt {
+  font-family: 'Courier New', monospace;
+  color: #00ff00;
+  position: relative;
+}
+
+.terminal-prompt::before {
+  content: '> ';
+  color: #00ff00;
+  margin-right: 0.5rem;
+}
+
+/* Matrix-style terminal effect */
+.terminal-matrix {
+  font-family: 'Courier New', monospace;
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid #00ff00;
+  border-radius: 8px;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal-matrix::before {
+  content: 'tribe@base:~$ ';
+  color: #00ff00;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+/* Clean terminal without cursor */
+.terminal-clean {
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: terminalClean 3.5s steps(200, end) 1.8s forwards;
+}
+
+@keyframes terminalClean {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* Terminal with typing sound effect simulation */
+.terminal-typing {
+  font-family: 'Courier New', monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal-typing .terminal-char {
+  display: inline;
+  opacity: 0;
+  animation: terminalCharType 0.05s ease-in forwards;
+}
+
+@keyframes terminalCharType {
+  0% {
+    opacity: 0;
+    transform: scale(1.1);
+    color: #00ff00;
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+    color: #00ff00;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    color: inherit;
   }
 }

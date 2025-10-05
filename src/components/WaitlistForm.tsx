@@ -89,18 +89,18 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
               </svg>
             </div>
           </div>
-          <h3 className="text-3xl font-bold mb-4 text-green-600">You&apos;re on the list! 🎉</h3>
-          <p className="text-gray-600 dark:text-gray-300 mb-6 text-lg">
+          <h3 className="text-3xl font-bold mb-4 text-success">You&apos;re on the list! 🎉</h3>
+          <p className="text-muted-light mb-6 text-lg">
             Welcome to the Tribe community. We&apos;ll notify you as soon as we launch!
           </p>
           <div className="card bg-gradient-to-r from-blue-900/20 to-purple-900/20 p-6 rounded-xl border border-blue-500/30">
-            <p className="text-sm text-blue-600 dark:text-blue-400 font-medium">
+            <p className="text-sm text-primary font-medium">
               💡 <strong>What&apos;s next?</strong> Follow us on Farcaster for updates and early access opportunities.
             </p>
           </div>
           {context?.user && (
             <div className="mt-6 p-4 bg-gradient-to-r from-green-900/20 to-blue-900/20 border border-green-500/30 rounded-xl">
-              <p className="text-sm text-green-600 dark:text-green-400 font-medium">
+              <p className="text-sm text-success font-medium">
                 ✅ Your Farcaster account (@{context.user.username}) has been linked to your waitlist entry.
               </p>
             </div>
@@ -116,14 +116,14 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
         <form onSubmit={handleSubmit} className="space-y-8">
         <div className="space-y-6">
           <div className={`form-group ${_focusedField === 'email' ? 'focused' : ''}`}>
-            <label htmlFor="email" className="block text-sm font-medium mb-2 text-gray-900 dark:text-white">
+            <label htmlFor="email" className="form-label">
               Email Address *
             </label>
             <input
               type="email"
               id="email"
               required
-              className="input w-full"
+              className="form-input"
               placeholder="your@email.com"
               value={formData.email}
               onFocus={() => _setFocusedField('email')}
@@ -133,13 +133,13 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
           </div>
 
           <div className={`form-group ${_focusedField === 'farcasterHandle' ? 'focused' : ''}`}>
-            <label htmlFor="farcasterHandle" className="block text-sm font-medium mb-2 text-gray-900 dark:text-white">
+            <label htmlFor="farcasterHandle" className="form-label">
               Farcaster Handle
             </label>
             <input
               type="text"
               id="farcasterHandle"
-              className="input w-full"
+              className="form-input"
               placeholder="@username"
               value={formData.farcasterHandle}
               onFocus={() => _setFocusedField('farcasterHandle')}
@@ -147,7 +147,7 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
               onChange={(e) => setFormData(prev => ({ ...prev, farcasterHandle: e.target.value }))}
             />
             {context?.user?.username && (
-              <p className="text-sm text-green-600 dark:text-green-400 mt-2 flex items-center">
+              <p className="text-sm text-success mt-2 flex items-center">
                 <span className="mr-2">✅</span>
                 Auto-filled from your connected Farcaster account (@{context.user.username})
               </p>
@@ -155,13 +155,13 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
           </div>
 
             <div className="form-group">
-              <label htmlFor="tradingExperience" className="block text-sm font-medium mb-2 text-gray-900 dark:text-white">
+              <label htmlFor="tradingExperience" className="form-label">
                 Trading Experience *
               </label>
               <select
                 id="tradingExperience"
                 required
-                className="input w-full"
+                className="form-input"
                 value={formData.tradingExperience}
                 onChange={(e) => setFormData(prev => ({ ...prev, tradingExperience: e.target.value }))}
               >
@@ -173,20 +173,20 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
                 ))}
               </select>
             </div>            <div className="form-group">
-              <label className="block text-sm font-medium mb-2 text-gray-900 dark:text-white">
-                What interests you most? <span className="text-gray-500 dark:text-gray-400 text-sm">(Select all that apply)</span>
+              <label className="form-label">
+                What interests you most? <span className="text-muted text-sm">(Select all that apply)</span>
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
                 {interestOptions.map(option => (
-                  <div key={option.value} className="flex items-center space-x-2">
+                  <div key={option.value} className="checkbox-container">
                     <input
                       type="checkbox"
                       id={`interest-${option.value}`}
                       checked={formData.interests.includes(option.value)}
                       onChange={() => handleInterestChange(option.value)}
-                      className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                      className="form-checkbox"
                     />
-                    <label htmlFor={`interest-${option.value}`} className="text-sm font-medium cursor-pointer text-gray-900 dark:text-white">
+                    <label htmlFor={`interest-${option.value}`} className="text-sm font-medium cursor-pointer">
                       {option.label}
                     </label>
                   </div>
@@ -195,12 +195,12 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
             </div>
 
           <div className={`form-group ${_focusedField === 'referralSource' ? 'focused' : ''}`}>
-            <label htmlFor="referralSource" className="block text-sm font-medium mb-2 text-gray-900 dark:text-white">
+            <label htmlFor="referralSource" className="form-label">
               How did you hear about Tribe?
             </label>
             <select
               id="referralSource"
-              className="input w-full"
+              className="form-input"
               value={formData.referralSource}
               onFocus={() => _setFocusedField('referralSource')}
               onBlur={() => _setFocusedField(null)}
@@ -217,12 +217,12 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
         </div>
 
         {error && (
-          <div className="p-4 bg-red-900/20 border border-red-500/30 rounded-xl animate-slideInUp">
+          <div className="p-4 error-state rounded-xl animate-slideInUp">
             <div className="flex items-center">
-              <svg className="w-5 h-5 text-red-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-5 h-5 text-error mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
               </svg>
-              <p className="text-red-500 text-sm font-medium">{error}</p>
+              <p className="text-error text-sm font-medium">{error}</p>
             </div>
           </div>
         )}
@@ -230,10 +230,10 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
         {context?.user && (
           <div className="p-4 bg-gradient-to-r from-blue-900/20 to-green-900/20 border border-blue-500/30 rounded-xl">
             <div className="flex items-center">
-              <svg className="w-5 h-5 text-blue-600 dark:text-blue-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-5 h-5 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              <p className="text-sm text-blue-600 dark:text-blue-400 font-medium">
+              <p className="text-sm text-primary font-medium">
                 Connected as @{context.user.username} (FID: {context.user.fid})
               </p>
             </div>
@@ -243,7 +243,7 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
         <button
           type="submit"
           disabled={isLoading}
-          className="cta-gradient w-full py-3 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed font-medium text-white"
+          className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isLoading ? (
             <span className="flex items-center justify-center">
@@ -258,7 +258,7 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
           )}
         </button>
 
-                  <p className="text-xs text-gray-500 dark:text-gray-400 text-center leading-relaxed">
+                  <p className="text-xs text-muted text-center leading-relaxed">
             By joining, you agree to receive updates about Tribe. We respect your privacy and won&apos;t spam you.
           </p>
         </form>

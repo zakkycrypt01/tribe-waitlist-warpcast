@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useMiniApp } from "@neynar/react";
+import { useWaitlistContract } from "@/hooks/useWaitlistContract";
 
 interface WaitlistFormData {
   email: string;
@@ -17,9 +18,15 @@ interface WaitlistFormProps {
   success: boolean;
 }
 
-export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFormProps) {
+export function WaitlistForm({ onSubmit, isLoading: formLoading, error: formError, success: formSuccess }: WaitlistFormProps) {
   const { context } = useMiniApp();
+  const { registerForWaitlist, isLoading: contractLoading, error: contractError } = useWaitlistContract();
   
+  // Combine loading and error states
+  const isLoading = formLoading || contractLoading;
+  const error = formError || contractError;
+  const success = formSuccess;
+
   const [formData, setFormData] = useState<WaitlistFormData>({
     email: "",
     farcasterHandle: context?.user?.username || "",
@@ -57,10 +64,21 @@ export function WaitlistForm({ onSubmit, isLoading, error, success }: WaitlistFo
     e.preventDefault();
     if (isLoading || success) return;
     
-    // Pass auth context if available
-    const authToken = context?.user ? "dummy-token" : undefined; // In a real app, get actual token
-    
-    await onSubmit(formData, authToken);
+    try {
+      // First register on the smart contract if we have a farcaster handle
+      if (formData.farcasterHandle) {
+        const contractSuccess = await registerForWaitlist(formData.farcasterHandle);
+        if (!contractSuccess) {
+          return; // Contract registration failed, error will be shown via contractError
+        }
+      }
+      
+      // Then submit to the backend
+      const authToken = context?.user ? "dummy-token" : undefined;
+      await onSubmit(formData, authToken);
+    } catch (err) {
+      console.error('Error submitting form:', err);
+    }
   };
 
   const handleInterestChange = (interest: string) => {

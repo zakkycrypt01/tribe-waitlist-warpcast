@@ -1,0 +1,10 @@
+{
+  "name": "waitlist-registration-contract",
+  "version": "1.0.0",
+  "description": "NFT-based waitlist registration system with referral tracking",
+  "scripts": {
+    "test": "forge test",
+    "build": "forge build",
+    "deploy": "forge script script/Deploy.s.sol:Deploy --rpc-url ${RPC_URL} --private-key ${PRIVATE_KEY} --broadcast"
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useMiniApp } from "@neynar/react";
-import { useWaitlistContract } from "@/hooks/useWaitlistContract";
+import { useWaitlistContractWagmi } from "@/hooks/useWaitlistContractWagmi";
 
 interface WaitlistFormData {
   email: string;
@@ -20,7 +20,7 @@ interface WaitlistFormProps {
 
 export function WaitlistForm({ onSubmit, isLoading: formLoading, error: formError, success: formSuccess }: WaitlistFormProps) {
   const { context } = useMiniApp();
-  const { registerForWaitlist, isLoading: contractLoading, error: contractError } = useWaitlistContract();
+  const { registerForWaitlist, isLoading: contractLoading, error: contractError } = useWaitlistContractWagmi();
   
   // Combine loading and error states
   const isLoading = formLoading || contractLoading;
@@ -65,9 +65,23 @@ export function WaitlistForm({ onSubmit, isLoading: formLoading, error: formErro
     if (isLoading || success) return;
     
     try {
+      // Map trading experience to years
+      const yearsMap = {
+        "beginner": 1,
+        "intermediate": 2,
+        "advanced": 3,
+        "professional": 5
+      };
+      
       // First register on the smart contract if we have a farcaster handle
       if (formData.farcasterHandle) {
-        const contractSuccess = await registerForWaitlist(formData.farcasterHandle);
+        const contractSuccess = await registerForWaitlist(
+          formData.email,
+          yearsMap[formData.tradingExperience as keyof typeof yearsMap] || 0,
+          formData.farcasterHandle,
+          "" // No referral code for now
+        );
+        
         if (!contractSuccess) {
           return; // Contract registration failed, error will be shown via contractError
         }

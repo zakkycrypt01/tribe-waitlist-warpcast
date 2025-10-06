@@ -35,7 +35,7 @@ export function useWaitlistContractWagmi() {
         await connect({ connector: connectors[0] });
       }
 
-      const hash = await registerForWaitlist({
+      await registerForWaitlist({
         address: CONTRACT_ADDRESS as `0x${string}`,
         abi: CONTRACT_ABI,
         functionName: 'register',

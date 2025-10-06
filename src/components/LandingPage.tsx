@@ -187,7 +187,7 @@ export default function LandingPage() {
               },
               {
                 q: "When will Tribe launch?",
-                a: "We're targeting early 2025 for our beta launch. Waitlist members will get priority access and exclusive early adopter benefits.",
+                a: "We're targeting early 2026 for our beta launch. Waitlist members will get priority access and exclusive early adopter benefits.",
               },
             ].map((f) => (
               <div key={f.q} className="card">

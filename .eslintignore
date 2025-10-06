@@ -1,0 +1,3 @@
+# Ignore OpenZeppelin contracts
+lib/openzeppelin-contracts/**/*
+contract/lib/openzeppelin-contracts/**/*

@@ -13,7 +13,7 @@ import {
   APP_TAGS,
   APP_URL,
   APP_WEBHOOK_URL,
-  APP_ACCOUNT_ASSOCIATION,
+  APP_ACCOUNT_ASSOCIATION as _APP_ACCOUNT_ASSOCIATION,
 } from './constants';
 
 export function cn(...inputs: ClassValue[]) {

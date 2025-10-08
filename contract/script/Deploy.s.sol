@@ -13,7 +13,7 @@ contract Deploy is Script {
         WaitlistRegistration waitlist = new WaitlistRegistration(
             "Tribe Waitlist",  // NFT name
             "TRIBE",          // NFT symbol
-            "https://api.tribe.xyz/waitlist/metadata/" // Base URI for NFT metadata
+            "https://green-managerial-cheetah-105.mypinata.cloud/ipfs/bafybeiabuva4wnyhql67irws7m7y4x762bdqal32tckwah7cue34gcxiye" // Base URI for NFT metadata
         );
 
         vm.stopBroadcast();
